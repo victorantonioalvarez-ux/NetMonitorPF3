@@ -4,10 +4,24 @@
  */
 package netmonitor.server;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author v
  */
 public class ClientRegistry {
+
+    private final List<ClientInfo> clients = new ArrayList<>();
+
+    public synchronized void registrarClient(ClientInfo info) {
+        clients.add(info);
+    }
+
+    public synchronized void eliminarClient(ClientInfo info) {
+        clients.remove(info);
+    }
+
     
 }
