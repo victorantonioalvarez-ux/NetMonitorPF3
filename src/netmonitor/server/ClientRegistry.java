@@ -23,5 +23,13 @@ public class ClientRegistry {
         clients.remove(info);
     }
 
-    
+    public synchronized int getTotalClients() {
+        return clients.size();
+    }
+
+    public synchronized List<ClientInfo> obtenirCopiaClients() {
+        List<ClientInfo> copiaClients = new ArrayList<>(); 
+        copiaClients = clients.;
+        return copiaClients;
+    }
 }
