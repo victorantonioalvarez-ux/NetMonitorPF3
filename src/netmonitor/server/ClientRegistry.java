@@ -28,8 +28,10 @@ public class ClientRegistry {
     }
 
     public synchronized List<ClientInfo> obtenirCopiaClients() {
-        List<ClientInfo> copiaClients = new ArrayList<>(); 
-        copiaClients = clients.;
+        List<ClientInfo> copiaClients = new ArrayList<>();
+        for (ClientInfo list : clients) {
+            copiaClients.add(list);
+        }
         return copiaClients;
     }
 }
