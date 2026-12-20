@@ -63,6 +63,19 @@ public class TcpClient {
                         System.out.println("Opción no válida.");
                         continue;
                 }
+                
+                salida.println(comando);
+                String respuesta = entrada.readLine();
+
+                if (respuesta == null) {
+                    System.out.println("El servidor ha cerrado la conexión.");
+                    salir = true;
+                } else {
+                    System.out.println("Respuesta: " + respuesta);
+                    if (comando.equals("BYE")) {
+                        salir = true;
+                    }
+                }
             }
 
         } catch (IOException e) {
