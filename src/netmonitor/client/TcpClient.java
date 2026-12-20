@@ -23,7 +23,7 @@ public class TcpClient {
         DatagramSocket socketUdp = null;
 
         try {
-            socketTcp = new Socket("129.0.0.1", 5000);
+            socketTcp = new Socket("127.0.0.1", 5000);
             socketUdp = new DatagramSocket();
             int puertoUdp = socketUdp.getLocalPort();
 
