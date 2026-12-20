@@ -20,11 +20,11 @@ public class ClientInfo {
         this.udpPort = udpPort;
     }
 
-    public InetAddress getip() {
+    public InetAddress getIp() {
         return ip;
     }
 
-    public int udpPort() {
+    public int getUdpPort() {
         return udpPort;
     }
 
