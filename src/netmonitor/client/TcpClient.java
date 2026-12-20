@@ -80,6 +80,16 @@ public class TcpClient {
 
         } catch (IOException e) {
             System.err.println("Error de conexión: " + e.getMessage());
+        }finally{
+            if (socketUdp != null) {
+                socketUdp.close();
+            }
+            if (socketTcp != null) {
+                try {
+                    socketTcp.close();
+                } catch (IOException e) {
+                }
+            }
         }
     }
 
