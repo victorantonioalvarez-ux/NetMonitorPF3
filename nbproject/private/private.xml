@@ -5,6 +5,9 @@
         <group>
             <file>file:/C:/Users/v/OneDrive/Documentos/NetBeansProjects/NetMonitorPF3/src/netmonitor/server/ClientInfo.java</file>
             <file>file:/C:/Users/v/OneDrive/Documentos/NetBeansProjects/NetMonitorPF3/src/netmonitor/server/ClientRegistry.java</file>
+            <file>file:/C:/Users/v/OneDrive/Documentos/NetBeansProjects/NetMonitorPF3/src/netmonitor/server/UdpBroadcaster.java</file>
+            <file>file:/C:/Users/v/OneDrive/Documentos/NetBeansProjects/NetMonitorPF3/src/netmonitor/client/UdpNotificationListener.java</file>
+            <file>file:/C:/Users/v/OneDrive/Documentos/NetBeansProjects/NetMonitorPF3/src/netmonitor/client/TcpClient.java</file>
         </group>
     </open-files>
 </project-private>
