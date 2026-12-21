@@ -25,6 +25,9 @@ public class UdpBroadcaster {
     }
 
     public synchronized void enviar(String mensaje) throws IOException {
+        if (socket.isClosed()) {
+            return;
+        }
         byte[] datos = mensaje.getBytes(StandardCharsets.UTF_8);
 
         for (ClientInfo c : registry.obtenirCopiaClients()) {
