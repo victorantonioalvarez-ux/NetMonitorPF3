@@ -24,7 +24,7 @@ public class UdpBroadcaster {
         this.registry = registry;
     }
 
-    public synchronized void enviar(String mensaje) throws IOException {
+    public synchronized void enviar(String mensaje){
         if (socket.isClosed()) {
             return;
         }

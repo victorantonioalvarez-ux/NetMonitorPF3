@@ -89,6 +89,18 @@ public class ClientHandler implements Runnable {
             }
         } catch (IOException e) {
             System.out.println("Conexión perdida con " + ip + ": " + e.getMessage());
+        } finally {
+          if (info != null) {
+                registro.eliminarClient(info);
+                emisor.enviar("CLIENT_LEFT|" + ip + " se ha desconectado");
+                emisor.enviar("TOTAL|Actualmente hay " + registro.getTotalClients()
+                        + " clientes conectados");
+            }
+            servidor.quitarConexion(socket);
+            try {
+                socket.close();
+            } catch (IOException e) {
+            }
         }
     }
 }
