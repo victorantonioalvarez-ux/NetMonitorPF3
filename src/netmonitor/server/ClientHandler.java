@@ -57,6 +57,8 @@ public class ClientHandler implements Runnable {
             emisor.enviar("NEW_CLIENT|" + ip + " se ha conectado");
             emisor.enviar("TOTAL|Actualmente hay " + registro.getTotalClients()
                     + " clientes conectados");
+            
+            
         } catch (IOException e) {
             System.out.println("Conexión perdida con " + ip + ": " + e.getMessage());
         }
