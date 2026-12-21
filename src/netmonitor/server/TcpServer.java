@@ -45,6 +45,8 @@ public class TcpServer {
             }
         } catch (IOException e) {
             System.err.println("Error en el servidor: " + e.getMessage());
+        }finally {
+            apagar();
         }
     }
 
