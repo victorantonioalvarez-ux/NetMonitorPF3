@@ -14,7 +14,7 @@ import java.net.Socket;
  *
  * @author Alumne
  */
-public class ClientHandler implements Runnable{
+public class ClientHandler implements Runnable {
 
     private final Socket socket;
     private final ClientRegistry registro;
@@ -38,7 +38,26 @@ public class ClientHandler implements Runnable{
             BufferedReader entrada = new BufferedReader(
                     new InputStreamReader(socket.getInputStream()));
             PrintWriter salida = new PrintWriter(socket.getOutputStream(), true);
-        }catch (IOException e) {
+
+            String primera = entrada.readLine();
+            if (primera == null || !primera.startsWith("UDPPORT ")) {
+                salida.println("ERROR|Se esperaba UDPPORT <puerto>");
+                return;
+            }
+            int puertoUdp;
+            try {
+                puertoUdp = Integer.parseInt(primera.substring(8).trim());
+            } catch (NumberFormatException e) {
+                salida.println("ERROR|Puerto UDP no válido");
+                return;
+            }
+
+            info = new ClientInfo(socket.getInetAddress(), puertoUdp);
+            registro.registrarClient(info);
+            emisor.enviar("NEW_CLIENT|" + ip + " se ha conectado");
+            emisor.enviar("TOTAL|Actualmente hay " + registro.getTotalClients()
+                    + " clientes conectados");
+        } catch (IOException e) {
             System.out.println("Conexión perdida con " + ip + ": " + e.getMessage());
         }
     }
