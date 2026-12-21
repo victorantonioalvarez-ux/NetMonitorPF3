@@ -82,7 +82,15 @@ public class ClientHandler implements Runnable {
                         salida.println("BYE");
                         continuar = false;
                         break;
-
+                    case "SHUTDOWN":
+                        if (socket.getInetAddress().isLoopbackAddress()) {
+                            emisor.enviar("SERVER_DOWN|El servidor se apaga");
+                            servidor.apagar();
+                            continuar = false;
+                        } else {
+                            salida.println("ERROR|Permiso denegado");
+                        }
+                        break;
                     default:
                         salida.println("ERROR|Comando desconocido");
                 }
@@ -90,7 +98,7 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             System.out.println("Conexión perdida con " + ip + ": " + e.getMessage());
         } finally {
-          if (info != null) {
+            if (info != null) {
                 registro.eliminarClient(info);
                 emisor.enviar("CLIENT_LEFT|" + ip + " se ha desconectado");
                 emisor.enviar("TOTAL|Actualmente hay " + registro.getTotalClients()

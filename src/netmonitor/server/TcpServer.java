@@ -51,4 +51,36 @@ public class TcpServer {
     public void quitarConexion(Socket socket) {
         conexiones.remove(socket);
     }
+    
+     public synchronized void apagar() {
+        if (apagado) {
+            return;
+        }
+        apagado = true;
+        System.out.println("Apagando el servidor...");
+
+        try {
+            if (serverSocket != null) {
+                serverSocket.close();
+            }
+        } catch (IOException e) {
+            // Ya esta cerrado
+        }
+
+        for (Socket s : conexiones) {
+            try {
+                s.close();
+            } catch (IOException e) {
+                // Ya esta cerrado
+            }
+        }
+        if (emisor != null) {
+            emisor.cerrar();
+        }
+        pool.shutdown();
+    }
+
+    public static void main(String[] args) {
+        new TcpServer().iniciar();
+    }
 }
